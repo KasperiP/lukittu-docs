@@ -82,7 +82,7 @@
         },
         {
             "group": "Security",
-            "pages": ["security/general", "security/watermarker"]
+            "pages": ["security/general"]
         },
         {
             "group": "API Documentation",
