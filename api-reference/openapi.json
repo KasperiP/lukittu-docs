@@ -1351,6 +1351,71 @@
                         "bearerAuth": []
                     }
                 ]
+            },
+            "delete": {
+                "summary": "Delete Release by ID",
+                "operationId": "deleteRelease",
+                "description": "Permanently delete a release along with its metadata and attached file.\n**Warning**: This action cannot be undone.\n",
+                "tags": ["Dev - Releases"],
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/TeamId"
+                    },
+                    {
+                        "$ref": "#/components/parameters/ReleaseIdPath"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Release deleted successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "releaseId": {
+                                                    "$ref": "#/components/schemas/UUID"
+                                                },
+                                                "deleted": {
+                                                    "type": "boolean",
+                                                    "example": true
+                                                }
+                                            }
+                                        },
+                                        "result": {
+                                            "$ref": "#/components/schemas/StandardResult"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": {
+                                        "releaseId": "456e7890-e89b-12d3-a456-426614174111",
+                                        "deleted": true
+                                    },
+                                    "result": {
+                                        "timestamp": "2023-09-15T14:30:00Z",
+                                        "valid": true,
+                                        "details": "Release deleted successfully"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "4XX": {
+                        "$ref": "#/components/responses/StandardError"
+                    },
+                    "5XX": {
+                        "$ref": "#/components/responses/StandardError"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
             }
         },
         "/api/v1/dev/teams/{teamId}/customers": {
